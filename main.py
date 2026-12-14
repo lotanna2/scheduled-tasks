@@ -44,9 +44,9 @@ if (today_month, today_day) in birthdays_dict:
 
     # Pick a random letter template for the birthday person
     random_letter = random.choice([ 
-        "letter_1.txt", 
-        "letter_2.txt", 
-        "letter_3.txt"
+       "letter_templates/letter_1.txt",
+       "letter_templates/letter_2.txt",
+       "letter_templates/letter_3.txt"
     ]) 
 
     # reading and personalizing the letter template
@@ -55,7 +55,7 @@ if (today_month, today_day) in birthdays_dict:
         letter_contents = letter_contents.replace("[NAME]", birthday_person.name) # Replace the placeholder with the actual name
 
     # sending the email
-    with smtplib.SMTP("smtp.gmail.com") as connection: # Connect to the Gmail SMTP server
+    with smtplib.SMTP("smtp.gmail.com", 587) as connection: # Connect to the Gmail SMTP server
         connection.starttls() # Secure the connection
         my_email = os.environ.get("lotaonye3@gmail.com")
         my_password = os.environ.get("qvgo zkeb tozi nqth")
@@ -63,9 +63,9 @@ if (today_month, today_day) in birthdays_dict:
         connection.login(my_email, my_password)
 
         connection.sendmail(
-            from_addr="lotaonye3@gmail.com",
+            from_addr=my_email,
             to_addrs=birthday_person.email,
-            msg=f"Subject: Happy Birthday!\n\n{letter_contents}"
+            msg=f"Subject: Happy Birthday!\n\n{letter_contents}".encode("utf-8")
         )
 
 
